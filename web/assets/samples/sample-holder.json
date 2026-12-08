@@ -1,0 +1,319 @@
+{
+  "schema": "montra-wrapped-snapshot/1",
+  "templateVersion": "wrapped-1.0.0",
+  "identity": {
+    "wallet": "0xc028a98477319006bd0eab0d436893310eab65cb",
+    "display": "0xc028…65cb",
+    "chain": "elysium",
+    "chainId": 99901,
+    "year": 2026,
+    "periodStart": "2026-01-01T00:00:00Z",
+    "periodEnd": "2026-12-08T03:10:32.762Z",
+    "timezone": "UTC",
+    "balanceSnapshot": "2026-12-08T03:10:32.762Z",
+    "currency": "USD"
+  },
+  "persona": "holder",
+  "moments": {
+    "debut": {
+      "status": "ok",
+      "date": "2026-11-08T04:26:28Z",
+      "token": "0x6f3c52684f6bbe296206f37aec42a30e9fd93833",
+      "side": "buy",
+      "usd": 229.98492
+    },
+    "tradingYear": {
+      "status": "ok",
+      "trades": 10,
+      "buys": 7,
+      "sells": 3,
+      "sides": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    "volume": {
+      "status": "ok",
+      "usd": 4286.45,
+      "currency": "USD",
+      "unvaluedTrades": 0,
+      "series": [
+        [
+          1794111988000,
+          229.98
+        ],
+        [
+          1794180503000,
+          395.72
+        ],
+        [
+          1794271640000,
+          1883.24
+        ],
+        [
+          1794271642000,
+          3370.75
+        ],
+        [
+          1795724517000,
+          3677.62
+        ],
+        [
+          1795726778000,
+          3793.86
+        ],
+        [
+          1795817691000,
+          4082.77
+        ],
+        [
+          1795817710000,
+          4140.51
+        ],
+        [
+          1795817721000,
+          4198.22
+        ],
+        [
+          1796012372000,
+          4286.45
+        ]
+      ]
+    },
+    "favoriteToken": {
+      "status": "ok",
+      "token": "0x006a79f0e9aeaca0f293a5c4a582716cb28ab9b2",
+      "trades": 4
+    },
+    "biggestBuy": {
+      "status": "ok",
+      "token": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+      "usd": 1487.5146,
+      "currency": "USD",
+      "date": "2026-11-10T00:47:20Z",
+      "tx": "0x5abef6c2fbbc2284d595c395e555e36a42ddc5db00e3fad48a23edb9da40496c"
+    },
+    "topTokens": {
+      "status": "ok",
+      "tokens": [
+        {
+          "token": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+          "usd": 2975.03,
+          "trades": 2
+        },
+        {
+          "token": "0x006a79f0e9aeaca0f293a5c4a582716cb28ab9b2",
+          "usd": 492.59,
+          "trades": 4
+        },
+        {
+          "token": "0x940097339795fb5c315a39605ef99bf81bd37c08",
+          "usd": 423.11,
+          "trades": 2
+        }
+      ]
+    },
+    "biggestWinner": {
+      "status": "none"
+    },
+    "realizedPnl": {
+      "status": "ok",
+      "usd": -571.01,
+      "proceedsUsd": 370.2,
+      "costUsd": 941.22,
+      "basisIncomplete": false,
+      "method": "average cost, USD at execution"
+    },
+    "collection": {
+      "status": "ok",
+      "count": 18,
+      "snapshot": "2026-12-08T03:10:32.762Z",
+      "featured": [
+        "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+        "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+        "0x9f673757a92727ff8cb0bec1e698ad17d71c65af",
+        "0xdf355b8be2220ec0c81d27e58e49559e36f8aa4f",
+        "0x257db14cb416846629284864baec61f8d8000000",
+        "0xf3feb5f9cb3278d797a0639f72d95d0a5861bfe5",
+        "0x8b2d30d3a1721d83e860234f479cac86024e4174",
+        "0xbb9e14713ff2e33e1f05623fcf69e8710f51d3ad",
+        "0x815d19ec3e716d3e645b7d61d9bada7bc3223d96",
+        "0x4d1bfce9bb1966cff6c79976d9306fe7491bfc69"
+      ]
+    },
+    "longestHold": {
+      "status": "ok",
+      "token": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+      "days": 28.1,
+      "open": true,
+      "since": "2026-11-10T00:47:20Z"
+    },
+    "ranking": {
+      "status": "unavailable",
+      "reason": "Montra's public API has no wallet leaderboard; a cohort index is needed to verify a percentile."
+    },
+    "launches": {
+      "status": "zero",
+      "count": 0,
+      "tokens": [],
+      "detail": [],
+      "note": "top launch = highest peak market cap; holders as of now"
+    },
+    "creatorFees": {
+      "status": "zero",
+      "totalUsd": 0,
+      "top": [],
+      "scope": "lifetime, since each launch",
+      "pricing": "fees earned in the quote token, valued at today's quote price"
+    },
+    "holderRewards": {
+      "status": "ok",
+      "totalUsd": 42.16,
+      "tokens": 3,
+      "top": [
+        {
+          "token": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+          "usd": 33.37
+        },
+        {
+          "token": "0x006a79f0e9aeaca0f293a5c4a582716cb28ab9b2",
+          "usd": 7.5
+        },
+        {
+          "token": "0x940097339795fb5c315a39605ef99bf81bd37c08",
+          "usd": 1.29
+        }
+      ],
+      "pricing": "rewards in the quote token, valued at today's quote price"
+    }
+  },
+  "tokens": {
+    "0x006a79f0e9aeaca0f293a5c4a582716cb28ab9b2": {
+      "chain": "elysium",
+      "address": "0x006a79f0e9aeaca0f293a5c4a582716cb28ab9b2",
+      "symbol": "HOUSE",
+      "name": "Housecoin",
+      "logo": "https://api.montramarkets.xyz/metadata/84b41b97-6c62-419d-8dd8-e5d21d29c4b6/image",
+      "logoAsset": null
+    },
+    "0xd662d66ec991a3eae4ecbda34327264c53d4cf38": {
+      "chain": "elysium",
+      "address": "0xd662d66ec991a3eae4ecbda34327264c53d4cf38",
+      "symbol": "CHAMELEON",
+      "name": "CHAMELEON",
+      "logo": "https://api.montramarkets.xyz/metadata/c4d2c5a0-15b0-439d-806b-78ad93d20885/image",
+      "logoAsset": null
+    },
+    "0x940097339795fb5c315a39605ef99bf81bd37c08": {
+      "chain": "elysium",
+      "address": "0x940097339795fb5c315a39605ef99bf81bd37c08",
+      "symbol": "HOUSE",
+      "name": "The House Of All Launches",
+      "logo": "https://api.montramarkets.xyz/metadata/f8b38966-38cc-42c4-9fe0-804dfa660743/image",
+      "logoAsset": null
+    },
+    "0x063f7cc5339f92a5fd7baf3d22233044fda1f327": {
+      "chain": "elysium",
+      "address": "0x063f7cc5339f92a5fd7baf3d22233044fda1f327",
+      "symbol": "MONTRA",
+      "name": "Montra",
+      "logo": "https://api.montramarkets.xyz/metadata/43e7a49c-c227-4fed-a5a9-d598ffc83073/image",
+      "logoAsset": null
+    },
+    "0x9f673757a92727ff8cb0bec1e698ad17d71c65af": {
+      "chain": "elysium",
+      "address": "0x9f673757a92727ff8cb0bec1e698ad17d71c65af",
+      "symbol": "SNOWBALL",
+      "name": "Snowball",
+      "logo": "https://api.montramarkets.xyz/metadata/819325e3-f711-49ce-9094-d5c2529a1ca4/image",
+      "logoAsset": null
+    },
+    "0xdf355b8be2220ec0c81d27e58e49559e36f8aa4f": {
+      "chain": "elysium",
+      "address": "0xdf355b8be2220ec0c81d27e58e49559e36f8aa4f",
+      "symbol": "SNOWBALL",
+      "name": "Snowball",
+      "logo": "https://api.montramarkets.xyz/metadata/827f210c-a77c-4893-8ae7-84221d788ee0/image",
+      "logoAsset": null
+    },
+    "0x257db14cb416846629284864baec61f8d8000000": {
+      "chain": "elysium",
+      "address": "0x257db14cb416846629284864baec61f8d8000000",
+      "symbol": "HOLDERS",
+      "name": "World Record Most Holders",
+      "logo": "https://api.montramarkets.xyz/metadata/d7f2789b-340b-47fc-bde1-9ddcb1aed4a6/image",
+      "logoAsset": null
+    },
+    "0xf3feb5f9cb3278d797a0639f72d95d0a5861bfe5": {
+      "chain": "elysium",
+      "address": "0xf3feb5f9cb3278d797a0639f72d95d0a5861bfe5",
+      "symbol": "ATHENA",
+      "name": "Athena",
+      "logo": "https://api.montramarkets.xyz/metadata/cbf06496-a67f-411a-b3a8-5b63b810c794/image",
+      "logoAsset": null
+    },
+    "0x8b2d30d3a1721d83e860234f479cac86024e4174": {
+      "chain": "elysium",
+      "address": "0x8b2d30d3a1721d83e860234f479cac86024e4174",
+      "symbol": "EMDOG",
+      "name": "Elysium Montra Dog",
+      "logo": "https://api.montramarkets.xyz/metadata/46d9db73-fffe-4199-ac6c-7f5459c4392e/image",
+      "logoAsset": null
+    },
+    "0xbb9e14713ff2e33e1f05623fcf69e8710f51d3ad": {
+      "chain": "elysium",
+      "address": "0xbb9e14713ff2e33e1f05623fcf69e8710f51d3ad",
+      "symbol": "SPINOR",
+      "name": "Spinor",
+      "logo": "https://api.montramarkets.xyz/metadata/48ea07d9-75b2-4b9e-9fab-c7353164e4b4/image",
+      "logoAsset": null
+    },
+    "0x815d19ec3e716d3e645b7d61d9bada7bc3223d96": {
+      "chain": "elysium",
+      "address": "0x815d19ec3e716d3e645b7d61d9bada7bc3223d96",
+      "symbol": "EELY",
+      "name": "eely",
+      "logo": "https://api.montramarkets.xyz/metadata/a3888e0c-d99b-408e-a619-b8a17a4b39ce/image",
+      "logoAsset": null
+    },
+    "0x4d1bfce9bb1966cff6c79976d9306fe7491bfc69": {
+      "chain": "elysium",
+      "address": "0x4d1bfce9bb1966cff6c79976d9306fe7491bfc69",
+      "symbol": "MEKT",
+      "name": "mektigboy",
+      "logo": "https://api.montramarkets.xyz/metadata/8989786a-98e9-4796-a4f9-2479139d9968/image",
+      "logoAsset": null
+    },
+    "0x6f3c52684f6bbe296206f37aec42a30e9fd93833": {
+      "chain": "elysium",
+      "address": "0x6f3c52684f6bbe296206f37aec42a30e9fd93833",
+      "symbol": "kNUTz",
+      "name": "kNUTz",
+      "logo": "https://api.montramarkets.xyz/metadata/6d511f2f-5c11-4e62-947b-68f769904548/image",
+      "logoAsset": null
+    }
+  },
+  "quality": {
+    "source": "https://api.montramarkets.xyz",
+    "swapsFetched": 15,
+    "pages": 1,
+    "coverage": "2026-11-08T04:26:28Z to 2026-12-08T03:10:32.762Z",
+    "notes": [
+      "Values are USD at execution as priced by Montra's indexer.",
+      "Ranking omitted: no verifiable cohort."
+    ]
+  },
+  "brand": {
+    "site": "https://montramarkets.xyz",
+    "x": "@MontraXYZ"
+  },
+  "id": "a4394afcdda1"
+}

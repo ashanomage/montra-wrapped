@@ -100,23 +100,25 @@ web/
     takeover.ts       the transition into full screen
     style.css         the interface
   assets/             fonts, logos, artwork, score and sound effects
+  assets/samples/     three public demo snapshots, see docs/DATA.md
 docs/screens/         screenshots and the motion preview
 docs/DATA.md          data, snapshots and privacy
 ```
 
 ## Data and privacy
 
-**No wallet data and no snapshot is stored in this repository, and none is stored anywhere else.**
+**No user data is stored anywhere. The site builds a snapshot in the browser, caches it for 10 minutes, and keeps nothing else.**
 
-The site is a static build. At runtime the browser reads Montra's public indexer, builds the snapshot in memory, draws the story, and downloads the film or card to the visitor's device. There is no server, no database, no object storage and no API key.
+The site is a static build. At runtime the browser reads Montra's public indexer, builds the snapshot, draws the story, and downloads the film or card to the visitor's device. There is no server, no database, no object storage and no API key.
 
 - No wallet connection, no signature, no transaction.
 - No analytics, no accounts, no cookies.
-- No wallet address, trade or snapshot is committed to the repository.
+- The built snapshot is cached in `sessionStorage` for 10 minutes so repeat views are fast, then it expires.
+- No user wallet data is committed to the repository.
 - The address is kept in the URL so a recap link can be shared.
 - Nothing is written to the Montra API. All requests are reads.
 
-The only wallet addresses in the code are three public sample wallets used by the demo buttons. They can be removed or replaced in one edit.
+Three snapshots for the public demo wallets are included in [`web/assets/samples`](web/assets/samples) so the team can review the exact data shape: identity, persona, moments, tokens and quality. They contain public on-chain data only, no private keys and no personal data.
 
 Read the full data note in [docs/DATA.md](docs/DATA.md), including a short answer you can send to the Montra team.
 

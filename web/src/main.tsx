@@ -378,7 +378,7 @@ const App = () => {
       {phase.kind === "story" ? <Theater l={phase} mode="story" onFilm={toFilm} onDone={toDone} /> : null}
       {phase.kind === "film" ? <Theater l={phase} mode="film" onFilm={toFilm} onDone={toDone} /> : null}
       {phase.kind === "done" ? <>{header}<Done l={phase} onReplay={() => { enterFullscreen(); setPhase({ ...phase, kind: "story" }); }} onFilm={() => { enterFullscreen(); toFilm(); }} onReset={reset} /></> : null}
-      <footer className="foot"><div className="wrap"><p>Read-only from Montra's public API. Nothing is signed, nothing is stored. Not financial advice.</p><p><a href="https://montramarkets.xyz" target="_blank" rel="noopener">montramarkets.xyz</a> · <a href="https://x.com/MontraXYZ" target="_blank" rel="noopener">@MontraXYZ</a></p></div></footer>
+      <footer className="foot"><div className="wrap"><p>Read-only from Montra's public API. No wallet connection, no signature, no server. Not financial advice.</p><p><a href="https://montramarkets.xyz" target="_blank" rel="noopener">montramarkets.xyz</a> · <a href="https://x.com/MontraXYZ" target="_blank" rel="noopener">@MontraXYZ</a></p></div></footer>
     </div>
   );
 };
