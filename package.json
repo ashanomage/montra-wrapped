@@ -1,0 +1,26 @@
+{
+  "name": "montra-wrapped",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Your year on Montra, as a 30-second film you can save and post.",
+  "type": "module",
+  "scripts": {
+    "build": "node web/build.mjs",
+    "dev": "node web/build.mjs --serve",
+    "preview": "npx serve web/dist"
+  },
+  "dependencies": {
+    "mediabunny": "1.56.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
