@@ -2,6 +2,9 @@
 
 **Your year on Montra, as a 30-second film you can save and post.**
 
+[![Live site](https://img.shields.io/badge/live-montra--wrapped.pages.dev-d4b46a?style=flat-square)](https://montra-wrapped.pages.dev/)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2b2b2b?style=flat-square)](LICENSE)
+
 [Live site](https://montra-wrapped.pages.dev/) · [montramarkets.xyz](https://montramarkets.xyz) · [@MontraXYZ](https://x.com/MontraXYZ)
 
 ![Montra Wrapped share card](docs/screens/07-share-card.jpg)
