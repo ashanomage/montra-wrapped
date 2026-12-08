@@ -101,6 +101,8 @@ The site is not financial advice. Montra branding, artwork, token logos and the 
 
 ## Credits
 
+<img src="docs/author.jpg" width="56" height="56" alt="@ash_anomage">
+
 Built by [@ash_anomage](https://x.com/ash_anomage) for Montra.
 
 Montra Wrapped is an independent community project and is not an official Montra product unless Montra says so.
