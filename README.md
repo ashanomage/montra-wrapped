@@ -14,6 +14,10 @@ At the end, the story becomes a 30 second film. You can save it as a 9:16 or 16:
 
 There is no wallet connection and no signature. The site only reads public data.
 
+<p align="center"><img src="docs/screens/preview.gif" width="260" alt="Montra Wrapped motion preview"></p>
+
+<p align="center"><a href="https://github.com/ashanomage/montra-wrapped/releases/download/v1.0.0/montra-wrapped-sample-9x16.mp4">Watch the sample film, 9:16, 30 seconds, MP4</a></p>
+
 ## The experience
 
 | Landing | The story | The recap |
@@ -68,6 +72,15 @@ npm run dev       # dev server on http://localhost:5181
 
 Any static host works. Deploy the contents of `web/dist`.
 
+## Tested
+
+- The three sample wallets: trader, launcher and holder.
+- Story playback on desktop Chrome.
+- Card export. The card in this README is a real export.
+- A 9:16 film export, attached to the release.
+- The layout adapts to a 9:16 story on phones.
+- No render server is used. The export runs on the visitor's device, so there is no per-wallet compute cost.
+
 ## Project structure
 
 ```
@@ -87,15 +100,25 @@ web/
     takeover.ts       the transition into full screen
     style.css         the interface
   assets/             fonts, logos, artwork, score and sound effects
-docs/screens/         screenshots used in this README
+docs/screens/         screenshots and the motion preview
+docs/DATA.md          data, snapshots and privacy
 ```
 
-## Privacy
+## Data and privacy
+
+**No wallet data and no snapshot is stored in this repository, and none is stored anywhere else.**
+
+The site is a static build. At runtime the browser reads Montra's public indexer, builds the snapshot in memory, draws the story, and downloads the film or card to the visitor's device. There is no server, no database, no object storage and no API key.
 
 - No wallet connection, no signature, no transaction.
-- No analytics, no accounts, no storage of wallet addresses.
+- No analytics, no accounts, no cookies.
+- No wallet address, trade or snapshot is committed to the repository.
 - The address is kept in the URL so a recap link can be shared.
 - Nothing is written to the Montra API. All requests are reads.
+
+The only wallet addresses in the code are three public sample wallets used by the demo buttons. They can be removed or replaced in one edit.
+
+Read the full data note in [docs/DATA.md](docs/DATA.md), including a short answer you can send to the Montra team.
 
 The site is not financial advice. Montra branding, artwork, token logos and the score belong to Montra and are used here to portray Montra. The source code is released under the MIT licence; the brand assets are not.
 
