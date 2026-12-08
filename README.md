@@ -2,7 +2,7 @@
 
 **Your year on Montra, as a 30-second film you can save and post.**
 
-[Live site](https://montra-wrapped.pages.dev/) · [montramarkets.xyz](https://montramarkets.xyz) · [@MontraXYZ](https://x.com/MontraXYZ)
+[Live site](https://montra-wrapped.pages.dev/) · [Source](https://github.com/ashanomage/montra-wrapped) · [montramarkets.xyz](https://montramarkets.xyz) · [@MontraXYZ](https://x.com/MontraXYZ)
 
 ![Montra Wrapped share card](docs/screens/07-share-card.jpg)
 
