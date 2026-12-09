@@ -5,6 +5,8 @@ import { FILM_SEC, type Scene } from "./scenes";
 
 export const asset = (p: string) => new URL(`assets/${p}?v=${(globalThis as any).__BUILD ?? "v4"}`, document.baseURI).href;
 const WHOOSH = 0.16;
+// 0.1 s of silence (WAV), for the iPhone unmute loop
+const SILENCE = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA";
 const names = (scenes: Scene[]) => [...new Set(["pre-whoosh", ...scenes.flatMap((s) => s.sfx.map((h) => h[1]))])];
 
 const decoded = new Map<string, Promise<AudioBuffer>>();
@@ -22,7 +24,10 @@ export class StorySound {
   bufs = new Map<string, AudioBuffer>();
   muted = false;
   playing: AudioBufferSourceNode[] = [];
+  private unmute: HTMLAudioElement | null = null;
   constructor() {
+    // iPhone: Web Audio follows the ring/silent switch unless the page says it is playback (like a music app)
+    try { const as = (navigator as any).audioSession; if (as) as.type = "playback"; } catch { /* older Safari */ }
     this.ctx = new AudioContext();
     this.bus = this.ctx.createGain();
     this.bus.gain.value = 0.9;
@@ -30,6 +35,20 @@ export class StorySound {
     this.ctx.resume().catch(() => {});
     // iOS: a silent buffer started inside the gesture unlocks output for good
     try { const b = this.ctx.createBuffer(1, 1, 22050); const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(); } catch { /* */ }
+    // older iPhones: a silent <audio> loop started in the tap moves the whole page to the playback category
+    if (!(navigator as any).audioSession && /iPad|iPhone|iPod/.test(navigator.userAgent)) {
+      try { const a = new Audio(SILENCE); a.loop = true; (a as any).playsInline = true; a.volume = 0.01; a.play().catch(() => {}); this.unmute = a; } catch { /* */ }
+    }
+    // phones suspend or interrupt audio (full screen, a call, switching apps): wake it on the next touch or return
+    const wake = () => this.wake();
+    addEventListener("pointerdown", wake, true);
+    addEventListener("touchend", wake, true);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });
+  }
+  wake() {
+    const st = this.ctx.state as string;
+    if (st !== "running" && st !== "closed") this.ctx.resume().catch(() => {});
+    if (this.unmute?.paused) this.unmute.play().catch(() => {});
   }
   async preload(scenes: Scene[]) {
     await Promise.all([...names(scenes).map((n) => load(this.ctx, asset(`audio/sfx/${n}.mp3`)).then((b) => this.bufs.set(n, b)).catch(() => {})),
@@ -48,8 +67,8 @@ export class StorySound {
   }
   startBed() {
     const b = this.bufs.get("_loop");
+    this.wake();
     if (!b || this.bed) return;
-    this.ctx.resume().catch(() => {});
     const s = this.ctx.createBufferSource();
     s.buffer = b; s.loop = true;
     const g = this.ctx.createGain(); g.gain.value = 0.5;

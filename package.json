@@ -10,7 +10,8 @@
     "preview": "npx serve web/dist"
   },
   "dependencies": {
-    "mediabunny": "1.56.1",
+    "@mediabunny/aac-encoder": "1.66.5",
+    "mediabunny": "1.66.5",
     "react": "19.2.3",
     "react-dom": "19.2.3"
   },

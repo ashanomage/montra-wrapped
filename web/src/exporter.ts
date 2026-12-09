@@ -8,7 +8,7 @@ export const SIZE: Record<Aspect, [number, number]> = { "9:16": [1080, 1920], "1
 const FONTS: [string, string][] = [["Instrument Serif", "InstrumentSerif-Regular.ttf"], ["Instrument Serif Italic", "InstrumentSerif-Italic.ttf"], ["JetBrains Mono", "JetBrainsMono.ttf"], ["Inter", "Inter.ttf"]];
 let fontBufs: Promise<[string, ArrayBuffer][]> | null = null;
 
-export async function exportVideo(snap: any, A: Assets, aspect: Aspect, mix: Mix, onProgress: (p: Progress) => void, signal: AbortSignal): Promise<Blob> {
+export async function exportVideo(snap: any, A: Assets, aspect: Aspect, mix: Mix, onProgress: (p: Progress) => void, signal: AbortSignal, duel?: { a: any; b: any }): Promise<Blob> {
   const [W, H] = SIZE[aspect];
   const viaWorker = async (): Promise<Blob | null> => {
     if (typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined" || typeof createImageBitmap === "undefined") return null;
@@ -32,12 +32,12 @@ export async function exportVideo(snap: any, A: Assets, aspect: Aspect, mix: Mix
       w.onerror = () => { w.terminate(); resolve(null); };
       const left = mix.left.slice(), right = mix.right.slice();
       const transfer: Transferable[] = [left.buffer, right.buffer, ...fonts.map((f) => f[1]), ...(valley ? [valley] : []), ...logos.flatMap(([, b]) => (b ? [b] : []))];
-      w.postMessage({ snap, valley, logos, fonts, W, H, left, right, rate: mix.rate }, transfer);
+      w.postMessage({ snap, duel, valley, logos, fonts, W, H, left, right, rate: mix.rate }, transfer);
     });
   };
   const viaWorkerResult = await viaWorker().catch((e) => { if ((e as Error).name === "AbortError") throw e; return null; });
   if (viaWorkerResult) return viaWorkerResult;
   (window as any).__exportPath = "main";
-  const buf = await encodeFilm({ snap, A, W, H, left: mix.left, right: mix.right, rate: mix.rate }, onProgress, () => signal.aborted);
+  const buf = await encodeFilm({ snap, A, W, H, left: mix.left, right: mix.right, rate: mix.rate, duel }, onProgress, () => signal.aborted);
   return new Blob([buf], { type: "video/mp4" });
 }

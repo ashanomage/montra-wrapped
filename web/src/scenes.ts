@@ -549,18 +549,34 @@ const buy: Scene = {
 
 const medalColors = [["#8E6A2A", "#F8E2A6", "#C99B4C"], ["#6d7378", "#f2f4f6", "#a9b0b6"], ["#6b3f1f", "#f0b98a", "#a8683a"]];
 
-const podium: Scene = {
-  id: "podium", label: "Your top tokens",
+/** The podium has three cuts: traders by volume traded, holders by time held, creators by their launches' all-time high. */
+type PodiumKind = "volume" | "holds" | "launches";
+export type PodItem = { token: string; value: string; label: string };
+export const podiumItems = (snap: Snapshot, kind: PodiumKind): PodItem[] => {
+  const m = snap.moments;
+  if (kind === "launches") return (m.launches.detail ?? []).slice(0, 3).map((d: any) => ({ token: d.token, value: compact(d.athMarketCapUsd ?? d.marketCapUsd ?? 0), label: "PEAK MCAP" }));
+  if (kind === "holds") return (m.topHolds?.tokens ?? []).slice(0, 3).map((h: any) => { const d = Math.max(1, Math.floor(h.days)); return { token: h.token, value: `${d} ${d === 1 ? "day" : "days"}`, label: h.open ? "STILL HOLDING" : "HELD" }; });
+  return (m.topTokens.tokens ?? []).slice(0, 3).map((x: any) => ({ token: x.token, value: compact(x.usd), label: "VOLUME" }));
+};
+const PODIUM_COPY: Record<PodiumKind, { kicker: string; head: [string, string]; sub: string }> = {
+  volume: { kicker: "Your top tokens", head: ["Where you ", "lived"], sub: "BY VOLUME YOU TRADED" },
+  holds: { kicker: "Your diamond hands", head: ["What you ", "held onto"], sub: "BY TIME HELD" },
+  launches: { kicker: "Your top launches", head: ["Your biggest ", "launches"], sub: "BY ALL-TIME-HIGH MARKET CAP" },
+};
+
+const podiumScene = (kind: PodiumKind): Scene => ({
+  id: "podium", label: PODIUM_COPY[kind].kicker,
   sfx: [[0.2, "stone-clunk", 0.3], [0.38, "stone-clunk", 0.25], [0.56, "stone-clunk", 0.22], [0.95, "coin-1", 0.3], [1.05, "coin-2", 0.25], [1.15, "coin-3", 0.22]],
   draw: (c) => {
-    const { g, L, t, T, snap, A } = c; const u = L.u; const toks = snap.moments.topTokens.tokens.slice(0, 3); const r = rows(L);
-    kicker(c, "Your top tokens");
-    const hs = fitSize(g, "Where you lived", SERIF, 150 * u, L.w);
+    const { g, L, t, T, snap, A } = c; const u = L.u; const toks = podiumItems(snap, kind); const r = rows(L);
+    const copy = PODIUM_COPY[kind];
+    kicker(c, copy.kicker);
+    const hs = fitSize(g, copy.head.join(""), SERIF, 150 * u, L.w);
     g.save(); g.beginPath(); g.rect(0, r.lead + 40 * u, L.W, hs * 1.4); g.clip();
     g.translate(0, (1 - settle(t, 0.08, 8)) * hs * 1.2);
-    runs(g, [["Where you ", SERIF, ICE], ["lived", ITALIC, foil(g, L.x, 0, L.x + L.w, 0, T)]], L.x, r.lead + 40 * u + hs, hs);
+    runs(g, [[copy.head[0], SERIF, ICE], [copy.head[1], ITALIC, foil(g, L.x, 0, L.x + L.w, 0, T)]], L.x, r.lead + 40 * u + hs, hs);
     g.restore();
-    txt(g, `TOP ${toks.length} BY VOLUME`, L.x, r.lead + hs + 120 * u, font(28 * u, MONO, 500), DIM, { alpha: fade(t, 0.35), track: 7 * u });
+    txt(g, `TOP ${toks.length} ${copy.sub}`, L.x, r.lead + hs + 120 * u, font(fitSize(g, `TOP ${toks.length} ${copy.sub}`, MONO, 28 * u, L.w, 500), MONO, 500), DIM, { alpha: fade(t, 0.35), track: 7 * u });
     // stage
     const base = L.vy + L.vs * 0.3;
     const bw = L.vs * 0.29, dep = L.vs * 0.07;
@@ -621,11 +637,12 @@ const podium: Scene = {
       const lk = fade(t, 1.0 + (2 - rank) * 0.08, 0.4);
       const ls = `$${sym(snap, tk.token)}`;
       txt(g, ls, x + bw / 2, base + 62 * u, font(fitSize(g, ls, SERIF, 50 * u, bw + 10 * u), SERIF), ICE, { align: "center", alpha: lk });
-      txt(g, compact(tk.usd), x + bw / 2, base + 104 * u, font(28 * u, MONO, 600), GOLD, { align: "center", alpha: lk });
+      txt(g, tk.value, x + bw / 2, base + 104 * u, font(fitSize(g, tk.value, MONO, 30 * u, bw, 600), MONO, 600), GOLD, { align: "center", alpha: lk });
+      txt(g, tk.label, x + bw / 2, base + 140 * u, font(fitSize(g, tk.label, MONO, 18 * u, bw, 500), MONO, 500), DIM, { align: "center", alpha: lk, track: 4 * u });
     });
     g.fillStyle = "rgba(214,178,106,0.35)"; g.fillRect(L.vx - L.vs * 0.55, base, L.vs * 1.1 * fade(t, 0.1, 0.5), 2 * u);
   },
-};
+});
 
 // ------------------------------------------------------------------ 07 collection: rings of coins (and holder rewards)
 
@@ -1011,7 +1028,8 @@ export function buildScenes(snap: Snapshot): Scene[] {
   add(volume, ok(m, "volume") && (m.volume.series?.length ?? 0) > 0);
   add(favorite, ok(m, "favoriteToken"));
   add(buy, ok(m, "biggestBuy"));
-  add(podium, (m.topTokens?.tokens?.length ?? 0) >= 2);
+  const podKind: PodiumKind = launcher && (m.launches?.detail?.length ?? 0) >= 2 ? "launches" : snap.persona === "holder" && (m.topHolds?.tokens?.length ?? 0) >= 2 ? "holds" : "volume";
+  add(podiumScene(podKind), podiumItems(snap, podKind).length >= 2);
   add(collection, hasColl);
   add(winner, ok(m, "biggestWinner") || ok(m, "realizedPnl"));
   add(hold, ok(m, "longestHold"));

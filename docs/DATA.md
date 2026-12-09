@@ -42,6 +42,12 @@ These are public on-chain wallets that the live site already uses for the `a tra
 
 Logos are fetched from Montra's public API as images and kept in memory for the page. They are not written to storage.
 
+## Duel
+
+A duel builds two snapshots, one for each wallet, with the same builder and the same cache key. Both live in `sessionStorage` for 10 minutes and expire the same way. The eleven round verdict is computed in memory from those two snapshots.
+
+The duel link keeps both addresses in `?duel=walletA,walletB` so the matchup can be shared and replayed. Nothing else is stored.
+
 ## What the site reads
 
 At runtime the browser calls Montra's public indexer over HTTPS. All requests are reads.
